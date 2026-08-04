@@ -1,0 +1,11 @@
+train wells: 773   pads: 752
+wells/pad: min=1 median=1 max=10
+nearest-neighbour head distance (ft): median=371.1
+  within-pad NN median=71.7
+  across-pad NN median=371.8
+visible test 000d7d20: IS a train well (target stripped) — pad 3783154d
+visible test 00bbac68: IS a train well (target stripped) — pad 0ad9c950
+visible test 00e12e8b: IS a train well (target stripped) — pad c95ecc36
+
+HYPOTHESIS (unverified until hidden-test scores land):
+  Pads are spatially compact (across/within NN ratio=5.2). Prefer pad-grouped GroupKFold AND report a spatial-block CV to bound the gap.

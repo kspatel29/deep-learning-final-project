@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+.pytest_cache/
+rogii-wellbore-geology-prediction-data/
