@@ -24,6 +24,35 @@ paired vertical reference log (typewell).
 - `tests/` — unit tests for the library modules.
 - `docs/` — design notes and plans.
 
+## Training and reproduction
+
+All training and cross-validation was run on the Georgia Tech PACE-ICE SLURM
+cluster. The Python scripts under `scripts/` are the portable entrypoints; the
+`run_*.sbatch` files are the PACE-ICE job wrappers around them (they carry
+absolute cluster paths and a `coc-ice` account, so adapt those for another
+machine). Each script reads the competition data via the `ROGII_DATA_ROOT`
+environment variable.
+
+Key entrypoints:
+
+- `scripts/train_dl.py` — trains the deep-learning drift model (predicts the
+  per-station residual from an anchored baseline), the basis of the 12.02 LB
+  submission.
+- `scripts/rogii_repro_cv.py` — runs the ported particle-filter selector +
+  structural-projection pipeline on our cross-validation split; this is the
+  reproduction behind the 8.259 submission.
+- `scripts/rogii_learned_track.py` — the learned-track (T^L) variant.
+- `scripts/rogii_xattn_dl.py` — the learned cost volume C(MD, TVT) used as an
+  HMM emission.
+- `scripts/rogii_gridhmm.py` — the exact grid hidden-Markov fixed-interval
+  smoother.
+- `scripts/rogii_dipprior.py` — the neighbour-surface dip prior.
+- `scripts/rogii_ensemble.py` — the decorrelated multi-family blend.
+
+The remaining `diag_*`, `probe_*`, and `instrument_*` scripts are the diagnostic
+experiments from our error-ceiling study and are not needed to reproduce a
+submission.
+
 ## Attribution
 
 The typewell particle-filter / beam-search pipeline **reproduces and extends** the
